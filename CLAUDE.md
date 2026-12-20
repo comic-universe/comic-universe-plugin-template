@@ -1,0 +1,83 @@
+# CLAUDE.md
+
+Guidance for AI coding agents (Claude Code, Codex, ...) working in this
+repository. `AGENTS.md` is a symlink to this file. The README is for plugin
+users and authors; this file is the working rules.
+
+## What this is
+
+This is the template for [Comic Universe](https://github.com/comic-universe/comic-universe) plugins.
+A plugin is a small web service: the app calls its HTTP API to search for comics and load
+their chapters and pages. It works as-is with sample comics; plugin authors copy it and replace `app/lib/source.ts`, `plugin.ts`, `site.ts` and the icon.
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
+
+## Layout
+
+- `app/api/<endpoint>/route.ts`: `metadata` (GET) and `search`, `getList`,
+  `getDetails`, `getChapters`, `getPages` (POST, JSON). `openapi` describes
+  them; `/swagger` shows it.
+- `app/lib/plugin.ts`: who the plugin is (name, tag, version from
+  `package.json`, capabilities, languages), served unchanged at
+  `/api/metadata`. The app saves the plugin from this answer.
+- `app/lib/site.ts`: the home page's text (description in each language, the
+  source site, the repository).
+- `app/lib/source.ts` (sample data: what plugin authors replace) and `app/lib/http.ts`.
+- The home page: `app/[lang]/` (one page per language), `app/components/home`,
+  `app/components/sky`, `app/i18n`, `app/globals.css`, `app/fonts.ts`.
+  `proxy.ts` sets CORS on `/api` and sends other paths to `/<language>`;
+  `app/swagger/layout.tsx` gives the API reference its own root layout.
+
+## Commands
+
+Use Node 26 (`nvm use 26`).
+
+```sh
+npm ci
+npm run dev                  # http://localhost:3000
+npm run build
+npx eslint app proxy.ts
+npx tsc --noEmit
+```
+
+## Hard rules
+
+* **Follow what the app requires** (the README's "What the app requires"
+  lists it): a public `https` address with a domain name, JSON
+  answers within the size and time limits, plain data, https images. The app
+  refuses plugins that break these and cleans every answer.
+* **Only these six endpoints.** The app calls nothing else and refuses other
+  actions; don't add endpoints the app doesn't use.
+* **Keep the address and the tag.** The app stores a plugin by its address
+  (`plugin:<host>/<path>`) and refuses a tag another plugin already uses;
+  changing either breaks every install.
+* **`/api/metadata` stays the same** unless the plugin really changes. After a
+  change, compare it with the live one.
+* **The home page comes in English and in every language the plugin serves**
+  (`languageCodes` in `plugin.ts`, by base language: `pt-br` is the `pt`
+  page). The text is in `app/i18n/dictionaries`; the description in
+  `site.ts`. The build stops if one is missing.
+* **The home page code is shared.** `app/[lang]`, `app/components/home`,
+  `app/components/sky`, `app/i18n`, `app/globals.css`, `app/fonts.ts`,
+  `app/swagger/layout.tsx` and `proxy.ts` are the same in the template and
+  every plugin: change them in the template first, then copy them over. Their
+  look follows the website's (`src/app/globals.css` there).
+* **Content policy:** no links to, or mentions of, unauthorized copies. The
+  page credits the source and says the plugin isn't affiliated with it.
+* **License: MIT** (`LICENSE`).
+* **Commits** end with the co-author line the session gives you. Ask the
+  maintainer before pushing, tagging or deploying.
+* **This is where plugins start,** so changes here reach every future plugin. Keep the README (for plugin authors) in step with the code, especially "What the app requires", which must match the app's checks (`src-tauri/src/plugins/` in the app).
+
+## Testing in the app
+
+Run `npm run dev`, then in a debug build of the app (`npm run tauri dev` in the
+app repository) paste `http://localhost:3000` in the Plugins window: debug
+builds accept local and `http` addresses, release builds only public `https`
+ones.
+
+## Releases
+
+`npm version patch` (or `minor` / `major`), a section in `CHANGELOG.md`,
+commit, `git push --follow-tags`. The version the app shows comes from
+`package.json`. Plugin authors deploy their copy anywhere that runs Next.js; the template itself isn't deployed.
