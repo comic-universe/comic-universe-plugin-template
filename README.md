@@ -12,14 +12,17 @@ deploy it anywhere that runs Next.js (Vercel works out of the box).
    (`metadata` for titles and covers, `content` for chapters and pages).
 2. **`app/lib/source.ts`**: replace the sample functions with calls to your source. The types in
    that file are what the app expects. Images must be **https** (Android blocks plain http).
-3. Run it: `npm install`, then `npm run dev` and open http://localhost:3000.
+3. **`app/lib/site.ts`**: what the home page says: a short description, the site you read
+   from (credited in the footer as "not affiliated with…") and your repository.
+4. Replace `public/icon.svg` with your plugin's icon.
+5. Run it: `npm install`, then `npm run dev` and open http://localhost:3000.
 
 The routes in `app/api` only translate HTTP to and from `source.ts`; you rarely need to touch them.
 
 ## API
 
-All under `/api`, `POST` with a JSON body unless noted. CORS is open (`proxy.ts`), as the app calls
-the plugin from its webview.
+All under `/api`, `POST` with a JSON body unless noted. The app calls these and nothing else.
+CORS is open (`proxy.ts`) so the endpoints can be tried from a browser and `/swagger`.
 
 | Endpoint | Body | Returns |
 | --- | --- | --- |
@@ -29,16 +32,36 @@ the plugin from its webview.
 | `getDetails` | `{ siteId }` | `ComicDetails` (404 if unknown) |
 | `getChapters` | `{ siteId }` | `Chapter[]` |
 | `getPages` | `{ chapterSiteId }` | `Page[]` |
-| `downloadChapter` | `{ chapter }` | `{ success }` |
 
 `/swagger` shows the OpenAPI description (`app/api/openapi/route.ts`).
 
 ## Installing it in the app
 
-The home page (`/`) has an **Install Plugin** button: it opens
-`comic-universe://plugin/install?url=<origin>/api&metadataUrl=<origin>/api/metadata&name=…&tag=…`,
-which adds the plugin to Comic Universe. You can also paste the plugin's URL in the app's Plugins
-window.
+The home page (`/`) follows the Comic Universe website's look and has an **Add to Comic
+Universe** button. It opens `comic-universe://plugin/install?url=<origin>/api`; people can also
+paste the site's address in the app's Plugins window. Either way the app reads `/api/metadata`
+itself and shows the plugin's name, version, address and capabilities before saving anything.
+Any name or tag in the link is ignored.
+
+## What the app requires
+
+Comic Universe checks every plugin, so a plugin that breaks these rules won't install or load:
+
+- **A public https address with a domain name.** No IP addresses, local or private hosts, logins
+  in the address, or `?query` / `#fragment`. The plugin is stored by its address
+  (`plugin:<host>/<path>`), so keep it stable.
+- **A unique `tag`.** The app refuses a plugin whose tag another installed plugin already uses,
+  and built-in plugins (AniList) can't be replaced.
+- **JSON answers** with a JSON `Content-Type`, at most 16 MB. The app gives up after 10 seconds
+  to connect and 30 seconds to answer. Request bodies are at most 64 KB.
+- **Plain data.** Answers are cleaned before the app uses them: strings longer than 50,000
+  characters, lists longer than 20,000 items, objects with more than 500 keys and anything nested
+  deeper than 12 levels are cut; keys longer than 100 characters and `__proto__`, `constructor`
+  and `prototype` are dropped; control characters are stripped; links with schemes such as
+  `javascript:`, `data:`, `file:` or the app's own, and links to local or private hosts, are
+  removed. Use https for everything, images included.
+- **Public image hosts.** Pages and covers are loaded through the app, which refuses local and
+  private addresses too.
 
 ## Versioning
 

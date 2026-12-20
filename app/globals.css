@@ -1,29 +1,124 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/*
+ * The Comic Universe website's theme (comicuniverse.app): the app's starry purple sky,
+ * glass panels and a yellow accent. Keep it in step with the website's globals.css.
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #101028;
+  --foreground: #f4f2fb;
+  --card: rgb(255 255 255 / 0.05);
+  --primary: #facc15;
+  --primary-foreground: #1a1235;
+  --secondary: rgb(255 255 255 / 0.08);
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: rgb(244 242 251 / 0.66);
+  --accent: rgb(255 255 255 / 0.1);
+  --success-foreground: #bbf7d0;
+  --info: rgb(96 165 250 / 0.14);
+  --info-border: rgb(96 165 250 / 0.35);
+  --info-foreground: #bfdbfe;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: rgb(250 204 21 / 0.6);
+
+  /* The app's wallpaper gradient; the stars on top are drawn by StarrySky. */
+  --sky: linear-gradient(135deg, #674b9c 0%, #101028 70%, #12182b 90%, #19202c 100%);
+}
+
+@theme inline {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bangers), var(--font-roboto), ui-sans-serif, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-border: var(--info-border);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@utility bg-sky {
+  background-image: var(--sky);
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Stars twinkle as in the app: steady most of the time, then a short glow. */
+@theme {
+  --animate-star-glow: star-glow 5s infinite;
+
+  @keyframes star-glow {
+    0%,
+    70%,
+    100% {
+      opacity: var(--star-opacity, 0.7);
+    }
+    80% {
+      opacity: 1;
+    }
+    85% {
+      opacity: calc(var(--star-opacity, 0.7) + 0.2);
+    }
+    90% {
+      opacity: calc(var(--star-opacity, 0.7) + 0.1);
+    }
+  }
+}
+
+/* Comic lettering, as in the logo: a thick dark outline behind the letters and a drop shadow. */
+@utility text-outline {
+  -webkit-text-stroke: 0.09em #231f20;
+  paint-order: stroke fill;
+  text-shadow: 0.04em 0.06em 0 #231f20;
+}
+
+@utility glass {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
 
 @layer base {
   * {
-    font-family: var(--font-roboto), sans-serif;
+    @apply border-border outline-ring/50;
   }
 
-  * {
-    box-sizing: border-box;
-  }
-  
-  .font-bangers {
-    font-family: var(--font-bangers), cursive;
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  html,
   body {
-    overscroll-behavior: auto;
-    width: 100%;
-    min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    background: linear-gradient(135deg, #674b9c 0%, #101028 70%, #12182b 90%, #19202c 100%);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    @apply min-h-dvh bg-background bg-sky font-sans font-light text-foreground antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-display font-normal tracking-wide;
+  }
+
+  h1:not(.font-sans),
+  h2:not(.font-sans),
+  .font-display {
+    @apply text-outline;
   }
 }

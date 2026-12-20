@@ -1,47 +1,35 @@
-import type { Metadata } from "next";
-import { Bangers, Roboto } from 'next/font/google';
-import "./globals.css";
+import type { Metadata } from 'next'
+import { Bangers, Roboto } from 'next/font/google'
+import { StarrySky } from './components/sky'
+import { plugin } from './lib/plugin'
+import { site } from './lib/site'
+import './globals.css'
 
 const roboto = Roboto({
-  weight: ["100", "300", "400", "500", "700", "900"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-roboto",
-})
-const bangers = Bangers({
-  weight: '400',
   subsets: ['latin'],
+  weight: ['300', '400', '500', '700'],
+  variable: '--font-roboto'
+})
+
+const bangers = Bangers({
+  subsets: ['latin'],
+  weight: '400',
   variable: '--font-bangers'
 })
-;
 
 export const metadata: Metadata = {
-  title: "Comic Universe Plugin Template",
-  description: "A starting point for Comic Universe 3 plugins",
-  icons: {
-    icon: "/icon.svg",
-  },
-};
+  title: `${plugin.name} · Comic Universe plugin`,
+  description: site.description,
+  icons: { icon: '/icon.svg' }
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${roboto.variable} ${bangers.variable} antialiased`}>
-        <div
-          className="fixed inset-0 w-full h-full -z-10"
-          style={{
-            background: 'linear-gradient(135deg, #674b9c 0%, #101028 70%, #12182b 90%, #19202c 100%)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat'
-          }}
-        />
+    <html lang="en" className={`${roboto.variable} ${bangers.variable}`}>
+      <body>
+        <StarrySky />
         {children}
       </body>
     </html>
-  );
+  )
 }

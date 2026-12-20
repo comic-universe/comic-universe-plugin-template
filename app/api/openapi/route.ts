@@ -165,33 +165,6 @@ const openApiDocument = {
           }
         }
       }
-    },
-    '/api/downloadChapter': {
-      post: {
-        tags: ['Chapters'],
-        summary: 'Download chapter (stub)',
-        requestBody: {
-          required: false,
-          content: {
-            'application/json': {
-              schema: { type: 'object', additionalProperties: true }
-            }
-          }
-        },
-        responses: {
-          '200': {
-            description: 'Operation result',
-            content: {
-              'application/json': {
-                schema: {
-                  type: 'object',
-                  properties: { success: { type: 'boolean' } }
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   components: {
