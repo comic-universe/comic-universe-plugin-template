@@ -111,14 +111,18 @@
     @apply min-h-dvh bg-background bg-sky font-sans font-light text-foreground antialiased;
   }
 
-  h1,
-  h2 {
+  /* Comic lettering for headings, except inside the API reference (Swagger UI has its own). */
+  body:not(.api-docs) :is(h1, h2) {
     @apply font-display font-normal tracking-wide;
   }
 
-  h1:not(.font-sans),
-  h2:not(.font-sans),
+  body:not(.api-docs) :is(h1, h2):not(.font-sans),
   .font-display {
     @apply text-outline;
+  }
+
+  /* The API reference pages' title, written before the theme had font-display. */
+  .font-bangers {
+    @apply font-display font-normal tracking-wide text-outline;
   }
 }

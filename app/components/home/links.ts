@@ -1,11 +1,17 @@
+import type { Locale } from '../../i18n'
+
 const website = 'https://www.comicuniverse.app'
 
-/** Comic Universe's own pages, as linked from every plugin's home. */
-export const links = {
-  website,
-  download: `${website}/download`,
-  plugins: `${website}/plugins`,
-  guide: `${website}/guide`,
-  contentPolicy: `${website}/content-policy`,
-  pluginTemplate: 'https://github.com/comic-universe/comic-universe-plugin-template'
+/** Languages the Comic Universe website has; for the rest it picks one from the browser. */
+const websiteLocales: Locale[] = ['en', 'pt']
+
+/** Comic Universe's own pages, as linked from every plugin's home, in the page's language. */
+export function links(locale: Locale) {
+  const base = websiteLocales.includes(locale) ? `${website}/${locale}` : website
+  return {
+    website: base,
+    download: `${base}/download`,
+    plugins: `${base}/plugins`,
+    contentPolicy: `${base}/content-policy`
+  }
 }

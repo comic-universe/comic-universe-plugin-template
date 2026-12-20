@@ -12,8 +12,9 @@ deploy it anywhere that runs Next.js (Vercel works out of the box).
    (`metadata` for titles and covers, `content` for chapters and pages).
 2. **`app/lib/source.ts`**: replace the sample functions with calls to your source. The types in
    that file are what the app expects. Images must be **https** (Android blocks plain http).
-3. **`app/lib/site.ts`**: what the home page says: a short description, the site you read
-   from (credited in the footer as "not affiliated with…") and your repository.
+3. **`app/lib/site.ts`**: what the home page says: a short description (in every language
+   the page comes in, see below), the site you read from (credited in the footer as "not
+   affiliated with…") and your repository.
 4. Replace `public/icon.svg` with your plugin's icon.
 5. Run it: `npm install`, then `npm run dev` and open http://localhost:3000.
 
@@ -37,11 +38,24 @@ CORS is open (`proxy.ts`) so the endpoints can be tried from a browser and `/swa
 
 ## Installing it in the app
 
-The home page (`/`) follows the Comic Universe website's look and has an **Add to Comic
+The home page follows the Comic Universe website's look and has an **Add to Comic
 Universe** button. It opens `comic-universe://plugin/install?url=<origin>/api`; people can also
 paste the site's address in the app's Plugins window. Either way the app reads `/api/metadata`
 itself and shows the plugin's name, version, address and capabilities before saving anything.
 Any name or tag in the link is ignored.
+
+## Home page languages
+
+The home page comes in English and in every language your plugin's content is in
+(`languageCodes` in `plugin.ts`, by language: `pt-br` and `pt-pt` share the Portuguese page).
+Pages live at `/en`, `/pt`, and so on; `/` sends visitors to their browser's language when the
+page has it, and to English otherwise.
+
+The page's text is in `app/i18n/dictionaries`, already written in English, Portuguese, Spanish,
+French, German, Italian, Russian and Japanese. For another language, copy `en.ts`, translate it
+and list it in `app/i18n/locales.ts`. The build stops and names the language if a dictionary or
+a `site.ts` description is missing, so a plugin can't ship a page in fewer languages than it
+serves.
 
 ## What the app requires
 

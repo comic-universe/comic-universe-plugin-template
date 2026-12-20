@@ -6,7 +6,7 @@ import { buttonStyles } from './styles'
 import { usePluginAddress } from './usePluginAddress'
 
 /** The address to paste in the app's Plugins window, with a copy button. */
-export function CopyAddress() {
+export function CopyAddress({ copyLabel, copiedLabel }: { copyLabel: string; copiedLabel: string }) {
   const { host } = usePluginAddress()
   const [copied, setCopied] = useState(false)
 
@@ -26,7 +26,7 @@ export function CopyAddress() {
         className={`${buttonStyles.ghost} ${buttonStyles.sm}`}
       >
         {copied ? <CheckIcon className="text-success-foreground" /> : <CopyIcon />}
-        {copied ? 'Copied' : 'Copy'}
+        {copied ? copiedLabel : copyLabel}
       </button>
     </div>
   )

@@ -2,15 +2,23 @@
 
 import { PlusIcon } from 'lucide-react'
 import { useState } from 'react'
-import { links } from './links'
+import { formatRich } from '../../i18n'
 import { buttonStyles } from './styles'
 import { usePluginAddress } from './usePluginAddress'
+
+interface OpenInAppButtonProps {
+  label: string
+  /** "Nothing opened? {install} first…", with {install} linking to the download page. */
+  nothingOpened: string
+  installLabel: string
+  downloadUrl: string
+}
 
 /**
  * Opens the app's "Add this plugin?" sheet. The link carries only this site's address: the app
  * asks the plugin itself what it is and shows that before anything is saved.
  */
-export function OpenInAppButton() {
+export function OpenInAppButton({ label, nothingOpened, installLabel, downloadUrl }: OpenInAppButtonProps) {
   const { origin } = usePluginAddress()
   const [tried, setTried] = useState(false)
 
@@ -28,15 +36,17 @@ export function OpenInAppButton() {
         className={`${buttonStyles.primary} ${buttonStyles.xl} w-full sm:w-auto`}
       >
         <PlusIcon />
-        Add to Comic Universe
+        {label}
       </button>
       {tried && (
         <p className="text-sm text-muted-foreground">
-          Nothing opened?{' '}
-          <a href={links.download} className="text-primary underline-offset-4 hover:underline">
-            Install Comic Universe
-          </a>{' '}
-          first, or paste the address below in the app.
+          {formatRich(nothingOpened, {
+            install: (
+              <a href={downloadUrl} className="text-primary underline-offset-4 hover:underline">
+                {installLabel}
+              </a>
+            )
+          })}
         </p>
       )}
     </div>

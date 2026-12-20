@@ -1,5 +1,7 @@
 import { BookOpenIcon, InfoIcon, LanguagesIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { format } from '../../i18n'
+import type { Dictionary, Locale } from '../../i18n'
 import { plugin } from '../../lib/plugin'
 import { languageName } from './languageName'
 import { badgeStyle, cardStyle } from './styles'
@@ -18,28 +20,32 @@ function Row({ icon, title, children }: { icon: ReactNode; title: string; childr
   )
 }
 
-export function WhatItDoesCard() {
+export function WhatItDoesCard({ locale, t }: { locale: Locale; t: Dictionary }) {
   const capabilities: readonly string[] = plugin.capabilities
+  const typeNames: Record<string, string> = t.does.contentTypes
+  const types = new Intl.ListFormat(locale, { type: 'conjunction' }).format(
+    plugin.contentTypes.map((type) => typeNames[type] ?? type)
+  )
 
   return (
     <section className={cardStyle}>
-      <h2 className="text-3xl text-primary">What it does</h2>
+      <h2 className="text-3xl text-primary">{t.does.title}</h2>
       <ul className="mt-5 space-y-5">
         {capabilities.includes('metadata') && (
-          <Row icon={<InfoIcon />} title="Titles and covers">
-            Search, descriptions and covers for {plugin.contentTypes.join(' and ')}.
+          <Row icon={<InfoIcon />} title={t.does.metadataTitle}>
+            {format(t.does.metadataBody, { types })}
           </Row>
         )}
         {capabilities.includes('content') && (
-          <Row icon={<BookOpenIcon />} title="Chapters to read">
-            Chapter lists and pages, opened in the app’s reader.
+          <Row icon={<BookOpenIcon />} title={t.does.contentTitle}>
+            {t.does.contentBody}
           </Row>
         )}
-        <Row icon={<LanguagesIcon />} title="Languages">
+        <Row icon={<LanguagesIcon />} title={t.does.languages}>
           <span className="mt-1 flex flex-wrap gap-1.5">
             {plugin.languageCodes.map((code) => (
               <span key={code} className={badgeStyle}>
-                {languageName(code)}
+                {languageName(code, locale)}
               </span>
             ))}
           </span>
