@@ -1,54 +1,46 @@
-<div align="center">
-  <img src="https://github.com/pablovsouza/comic-universe/blob/main/src/renderer/assets/icon.svg?raw=true" width="200">
-  <h1>Comic Universe Plugin Template</h1>
-  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" />
-  <a href="https://github.com/prisma/prisma/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" /></a>
-  <a href="https://discord.gg/gPsQkDGDfc"><img alt="Discord" src="https://img.shields.io/discord/1270554232260526120?label=Discord"></a>
-  <br />
-  <br />
-  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="https://github.com/pablovsouza/comic-universe/">Main Project</a>
-  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="https://www.instagram.com/opablosouza/">Instagram</a>
-  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="https://discord.gg/gPsQkDGDfc">Discord</a>
-  <span>&nbsp;&nbsp;•&nbsp;&nbsp;</span>
-  <a href="https://x.com/opablosouza">X (Twitter)</a>
-  <br />
-  <hr />
-</div>
+# Comic Universe Plugin Template
 
-## What is this for?
+A starting point for [Comic Universe](https://github.com/comic-universe/comic-universe) 3 plugins.
 
-This project is a base template for creating comic repositories for the app [**Comic Universe**](https://github.com/pablovsouza/comic-universe).
+A plugin is a small web service: Comic Universe calls its HTTP API to search for comics and to
+load their chapters and pages. This template is a Next.js app that works as-is with sample data;
+deploy it anywhere that runs Next.js (Vercel works out of the box).
 
-Feel free to fork this repository and start developing your own plugin, just following the typescript interfaces provided, as well as **being compatible with NPM**.
+## Make it yours
 
-Please avoid using unnecessary dependencies, as it would make the main app heavier.
+1. **`app/lib/plugin.ts`**: the plugin's name, unique `tag`, languages and capabilities
+   (`metadata` for titles and covers, `content` for chapters and pages).
+2. **`app/lib/source.ts`**: replace the sample functions with calls to your source. The types in
+   that file are what the app expects. Images must be **https** (Android blocks plain http).
+3. Run it: `npm install`, then `npm run dev` and open http://localhost:3000.
 
-## ✨ Latest Updates (v0.1.0)
+The routes in `app/api` only translate HTTP to and from `source.ts`; you rarely need to touch them.
 
-- **Updated TypeScript interfaces** to match Comic Universe 2.0+
-- **Enhanced IComic interface** with new settings system for reading preferences
-- **Per-comic customization** support for reading mode and direction
-- **Improved type safety** with proper TypeScript 5.9+ support
-- **Better plugin integration** with latest architecture
+## API
 
-### How can i test the plugin?
+All under `/api`, `POST` with a JSON body unless noted. CORS is open (`proxy.ts`), as the app calls
+the plugin from its webview.
 
-Comic Universe (Only on version 2.0 onwards) will look for the folder called **plugins**, inside the **comic-universe** folder, on the following path:
+| Endpoint | Body | Returns |
+| --- | --- | --- |
+| `GET metadata` | | the plugin description from `plugin.ts` |
+| `search` | `{ search, languageCodes? }` | `ComicSummary[]` |
+| `getList` | `{}` | `ComicSummary[]` (shown before searching) |
+| `getDetails` | `{ siteId }` | `ComicDetails` (404 if unknown) |
+| `getChapters` | `{ siteId }` | `Chapter[]` |
+| `getPages` | `{ chapterSiteId }` | `Page[]` |
+| `downloadChapter` | `{ chapter }` | `{ success }` |
 
-- On Macs, its "**~/library/application-support/comic-universe/plugins**"
-- On Windows, its "**%appdata%/comic-universe/plugins**"
+`/swagger` shows the OpenAPI description (`app/api/openapi/route.ts`).
 
-Just put your plugin folder there and the app should recognize the files.
+## Installing it in the app
 
-**Make sure to fill the package.json properly, so the app can use it's metadata.**
+The home page (`/`) has an **Install Plugin** button: it opens
+`comic-universe://plugin/install?url=<origin>/api&metadataUrl=<origin>/api/metadata&name=…&tag=…`,
+which adds the plugin to Comic Universe. You can also paste the plugin's URL in the app's Plugins
+window.
 
-### What if i'm stuck?
+## Versioning
 
-Feel free to reach me on the social networks provided above, as well as in our discord server.
-
-### I'm done developing my plugin, how do i publish it?
-
-Reach me in the discord server, on the channel **#plugin-submission**.
+The version the app shows comes from `package.json`. For a release: `npm version patch` (or
+`minor` / `major`), add a `CHANGELOG.md` section, commit, `git push --follow-tags`, and deploy.
