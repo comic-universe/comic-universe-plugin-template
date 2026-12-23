@@ -87,6 +87,15 @@ app repository) paste `http://localhost:3000` in the Plugins window: debug
 builds accept local and `http` addresses, release builds only public `https`
 ones.
 
+## Branches
+
+`master` is what's released and deployed, `staging` holds the next release.
+New work goes on a feature branch from `staging` and merges into it; a
+release merges `staging` into `master` (or cherry-picks from it), tags the
+version there, and merges `master` back into `staging`. Delete feature
+branches once merged. Only the maintainer merges into `master`, tags, pushes
+and deploys.
+
 ## Releases
 
 `npm version patch` (or `minor` / `major`), a section in `CHANGELOG.md`,
