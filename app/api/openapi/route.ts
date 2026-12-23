@@ -165,6 +165,39 @@ const openApiDocument = {
           }
         }
       }
+    },
+    '/api/getFiles': {
+      post: {
+        tags: ['Chapters'],
+        summary: 'Where the file of a chapter is (only with features.files, Comic Universe 3.1)',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['chapterSiteId'],
+                properties: { chapterSiteId: { type: 'string', example: '1-1' } }
+              }
+            }
+          }
+        },
+        responses: {
+          '200': {
+            description: 'Places to get the same chapter, tried in order',
+            content: {
+              'application/json': {
+                schema: {
+                  type: 'object',
+                  properties: {
+                    files: { type: 'array', items: { $ref: '#/components/schemas/ChapterFile' } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   components: {
@@ -195,6 +228,16 @@ const openApiDocument = {
           number: { type: 'number' },
           offline: { type: 'boolean' },
           pages: { type: 'string' }
+        }
+      },
+      ChapterFile: {
+        type: 'object',
+        description: 'One of url, magnet or torrent',
+        properties: {
+          url: { type: 'string', description: 'https link to the file' },
+          magnet: { type: 'string' },
+          torrent: { type: 'string', description: 'https link to a .torrent' },
+          paths: { type: 'array', items: { type: 'string' }, description: 'Files inside the torrent' }
         }
       },
       Page: {

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Chapters as files: with `features.files`, Comic Universe 3.1 asks `getFiles` where a chapter's
+  CBZ, CB7, CBT or PDF is (an https link or a torrent) and reads it while it downloads. Off in the
+  sample.
 - Settings people give the plugin (an API key, a login), declared in `app/lib/settings.ts`. A
   setup page puts them in the install link; Comic Universe 3.1 keeps them on that device and
   sends them in the `X-Comic-Universe-Config` header. The sample needs none, so nothing changes

@@ -57,7 +57,8 @@ export const en = {
       getList: 'Titles to show before searching',
       getDetails: 'A title’s description and cover',
       getChapters: 'A title’s chapters',
-      getPages: 'A chapter’s pages'
+      getPages: 'A chapter’s pages',
+      getFiles: 'Where a chapter’s file is'
     }
   },
   footer: {

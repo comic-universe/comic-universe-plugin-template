@@ -18,7 +18,11 @@ export const plugin = {
   features: {
     /** The app asks getPages for a chapter's pages when it opens, instead of storing them. */
     onDemandPageList: true
-  },
+    /**
+     * files: true — chapters are whole files (a link or a torrent): the app calls getFiles
+     * instead of getPages. Needs Comic Universe 3.1.
+     */
+  } as { onDemandPageList: boolean; files?: boolean },
   languageCodes: ['en'],
   sources: [{ id: 'example', name: 'Example Source', languageCodes: ['en'], isDefault: true }]
 }

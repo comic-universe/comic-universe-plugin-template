@@ -33,8 +33,35 @@ CORS is open (`proxy.ts`) so the endpoints can be tried from a browser and `/swa
 | `getDetails` | `{ siteId }` | `ComicDetails` (404 if unknown) |
 | `getChapters` | `{ siteId }` | `Chapter[]` |
 | `getPages` | `{ chapterSiteId }` | `Page[]` |
+| `getFiles` | `{ chapterSiteId }` | `{ files: ChapterFile[] }` (only with `features.files`, see below) |
 
 `/swagger` shows the OpenAPI description (`app/api/openapi/route.ts`).
+
+### Chapters as files
+
+If your source gives whole files instead of page images, set `files: true` in `features`
+(`plugin.ts`) and answer `getFiles`. The app (3.1 or later) downloads the file, shows its pages
+while it arrives, in the same reader, and can keep it for reading offline.
+
+```json
+{ "files": [
+  { "url": "https://files.example.com/chapter-1.cbz" },
+  { "magnet": "magnet:?xt=urn:btih:…", "paths": ["Volume 1/Chapter 1.cbz"] },
+  { "torrent": "https://example.com/pack.torrent", "paths": ["1/001.jpg", "1/002.jpg"] }
+] }
+```
+
+- Each entry is another place to get **the same chapter**, tried in order (10 at most): put a
+  direct link before a torrent. Someone who keeps torrents to Wi-Fi gets the link on mobile data.
+- **Formats:** CBZ/ZIP, CB7/7z, CBT/TAR and PDF, recognized by their content, or a torrent's loose
+  images. CBR/RAR isn't supported.
+- **Links** are public `https`, at most 4 GB. A server that answers `Range` requests lets people
+  read before the download ends. A link may expire: the app asks `getFiles` again when needed.
+- **Torrents:** `paths` picks the chapter's files, written without the torrent's own name; without
+  it the app downloads everything. The app
+  stops sharing when the download ends and takes no incoming connections.
+- An API key for a debrid service belongs in the settings (`app/lib/settings.ts`).
+- Apps before 3.1 never call `getFiles`. Also answer `getPages` if you want them to read.
 
 ## Installing it in the app
 

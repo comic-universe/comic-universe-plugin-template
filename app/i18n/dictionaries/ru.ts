@@ -58,7 +58,8 @@ export const ru: Dictionary = {
       getList: 'Тайтлы до начала поиска',
       getDetails: 'Описание и обложка тайтла',
       getChapters: 'Главы тайтла',
-      getPages: 'Страницы главы'
+      getPages: 'Страницы главы',
+      getFiles: 'Где находится файл главы'
     }
   },
   footer: {

@@ -15,7 +15,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
 ## Layout
 
 - `app/api/<endpoint>/route.ts`: `metadata` (GET) and `search`, `getList`,
-  `getDetails`, `getChapters`, `getPages` (POST, JSON). `openapi` describes
+  `getDetails`, `getChapters`, `getPages`, `getFiles` (POST, JSON). `openapi` describes
   them; `/swagger` shows it.
 - `app/lib/plugin.ts`: who the plugin is (name, tag, version from
   `package.json`, capabilities, languages), served unchanged at
@@ -49,8 +49,10 @@ npx tsc --noEmit
   lists it): a public `https` address with a domain name, JSON
   answers within the size and time limits, plain data, https images. The app
   refuses plugins that break these and cleans every answer.
-* **Only these six endpoints.** The app calls nothing else and refuses other
-  actions; don't add endpoints the app doesn't use.
+* **Only these seven endpoints.** The app calls nothing else and refuses other
+  actions; don't add endpoints the app doesn't use. `getFiles` is only called
+  with `features.files` (app 3.1 or later), for sources that give whole files
+  (a link or a torrent); the sample leaves it off, so its metadata is unchanged.
 * **Keep the address and the tag.** The app stores a plugin by its address
   (`plugin:<host>/<path>`) and refuses a tag another plugin already uses;
   changing either breaks every install.

@@ -32,6 +32,15 @@ export interface Page {
   path: string
 }
 
+/**
+ * One place to get a chapter as a file (CBZ, CB7, CBT, PDF) or, in a torrent, as loose images.
+ * `paths` picks files inside the torrent, without the torrent's own name; all of them if missing.
+ */
+export type ChapterFile =
+  | { url: string }
+  | { magnet: string; paths?: string[] }
+  | { torrent: string; paths?: string[] }
+
 export interface Chapter {
   /** The chapter's id on your source; the app sends it back to getPages as chapterSiteId. */
   siteId: string
@@ -94,4 +103,13 @@ export async function getChapters(comicSiteId: string): Promise<Chapter[]> {
 export async function getPages(chapterSiteId: string): Promise<Page[]> {
   const number = chapterSiteId.split('-').pop() ?? '1'
   return samplePages(number)
+}
+
+/**
+ * Only with features.files (plugin.ts): where a chapter's file is. Each entry is another place
+ * for the same chapter; the app tries them in order, so put a direct link before a torrent.
+ */
+export async function getFiles(chapterSiteId: string): Promise<ChapterFile[]> {
+  void chapterSiteId // The sample gives pages, not files.
+  return []
 }

@@ -58,7 +58,8 @@ export const es: Dictionary = {
       getList: 'Títulos que se muestran antes de buscar',
       getDetails: 'Sinopsis y portada de un título',
       getChapters: 'Capítulos de un título',
-      getPages: 'Páginas de un capítulo'
+      getPages: 'Páginas de un capítulo',
+      getFiles: 'Dónde está el archivo de un capítulo'
     }
   },
   footer: {

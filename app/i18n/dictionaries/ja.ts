@@ -58,7 +58,8 @@ export const ja: Dictionary = {
       getList: '検索前に表示するタイトル',
       getDetails: 'タイトルのあらすじと表紙',
       getChapters: 'タイトルの章',
-      getPages: '章のページ'
+      getPages: '章のページ',
+      getFiles: '章のファイルの場所'
     }
   },
   footer: {

@@ -12,11 +12,13 @@ const endpoints = [
   { method: 'POST', name: 'getList', needs: null },
   { method: 'POST', name: 'getDetails', needs: null },
   { method: 'POST', name: 'getChapters', needs: 'content' },
-  { method: 'POST', name: 'getPages', needs: 'content' }
+  { method: 'POST', name: 'getPages', needs: 'content' },
+  { method: 'POST', name: 'getFiles', needs: 'files' }
 ] as const
 
 export function EndpointsCard({ t }: { t: Dictionary }) {
-  const capabilities: readonly string[] = plugin.capabilities
+  const features: { files?: boolean } = plugin.features
+  const capabilities: readonly string[] = [...plugin.capabilities, ...(features.files ? ['files'] : [])]
   const shown = endpoints.filter((endpoint) => !endpoint.needs || capabilities.includes(endpoint.needs))
 
   return (
