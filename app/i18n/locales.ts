@@ -1,4 +1,5 @@
 import { plugin } from '../lib/plugin'
+import { settings } from '../lib/settings'
 import { site } from '../lib/site'
 import { de } from './dictionaries/de'
 import { en } from './dictionaries/en'
@@ -51,6 +52,12 @@ export const pageLocales: Locale[] = (() => {
   const noDescription = locales.filter((locale) => !site.description[locale])
   if (noDescription.length > 0) {
     throw new Error(`app/lib/site.ts needs a description in ${noDescription.join(', ')}.`)
+  }
+  const noLabels = locales.filter((locale) =>
+    settings.fields.some((field) => !field.label[locale] || (field.help && !field.help[locale]))
+  )
+  if (noLabels.length > 0) {
+    throw new Error(`app/lib/settings.ts needs labels and help in ${noLabels.join(', ')}.`)
   }
   return locales
 })()

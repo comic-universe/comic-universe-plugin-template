@@ -19,6 +19,21 @@ export const pt: Dictionary = {
     copy: 'Copiar',
     copied: 'Copiado'
   },
+  setup: {
+    title: 'Configure o {name}',
+    lead: 'Preencha o que o plugin precisa e adicione-o ao Comic Universe. Esta página não envia nem guarda nada: suas configurações vão no link que abre o app, que as guarda neste aparelho e as envia só para este plugin.',
+    button: 'Adicionar ao Comic Universe',
+    required: 'Obrigatório',
+    show: 'Mostrar',
+    hide: 'Ocultar',
+    missing: 'Preencha os campos obrigatórios primeiro.',
+    tooLong: 'Estas configurações são longas demais para o app.',
+    replaces: 'Já adicionou? Isto substitui as configurações que ele tem neste aparelho.',
+    otherDevices: 'As configurações ficam no aparelho em que você as adiciona. Para usar o plugin em outro aparelho, abra esta página nele.',
+    start: 'Configurar e adicionar',
+    startLead: 'Este plugin precisa de algumas configurações antes, como uma chave de API.',
+    back: 'Voltar ao plugin'
+  },
   builtIn: {
     title: 'Já vem no app',
     body: 'Este plugin já vem com o Comic Universe, então não há nada para adicionar. Ele fica ativo assim que você entra, em todos os aparelhos.',

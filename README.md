@@ -76,6 +76,18 @@ Comic Universe checks every plugin, so a plugin that breaks these rules won't in
   removed. Use https for everything, images included.
 - **Public image hosts.** Pages and covers are loaded through the app, which refuses local and
   private addresses too.
+- **Settings, if the plugin needs them** (an API key, a login). Declare them in
+  `app/lib/settings.ts`; leave `fields` empty if it needs none. The setup page (`/<lang>/setup`)
+  puts them in the install link, `comic-universe://plugin/install?url=<address>&config=<value>`,
+  and `/api/metadata` adds `setup: { url, required }`. The app keeps the value on that device
+  only (it never syncs and never reaches the Comic Universe website) and sends it unchanged in
+  the `X-Comic-Universe-Config` header of every call to this address. The value is at most
+  4,096 characters of printable ASCII without spaces (the template uses base64url JSON), and the
+  setup page must be on the plugin's own site (same scheme, host and port). With settings
+  attached, the app never follows a redirect, so answer from the address itself. Read them with
+  `currentSettings()`; until required ones are set, the template answers 401. On another device,
+  or in an app before 3.1, the plugin installs without settings: the app shows "Needs setup" and
+  a button to this page.
 
 ## Versioning
 

@@ -1,10 +1,12 @@
-import { CheckIcon } from 'lucide-react'
+import { CheckIcon, SettingsIcon } from 'lucide-react'
+import Link from 'next/link'
 import type { Dictionary, Locale } from '../../i18n'
+import { settings } from '../../lib/settings'
 import { site } from '../../lib/site'
 import { CopyAddress } from './CopyAddress'
 import { links } from './links'
 import { OpenInAppButton } from './OpenInAppButton'
-import { cardStyle } from './styles'
+import { buttonStyles, cardStyle } from './styles'
 
 export function AddPluginCard({ locale, t }: { locale: Locale; t: Dictionary }) {
   if (site.builtIn) {
@@ -16,6 +18,22 @@ export function AddPluginCard({ locale, t }: { locale: Locale; t: Dictionary }) 
           <CheckIcon className="size-4" />
           {t.builtIn.badge}
         </p>
+      </section>
+    )
+  }
+
+  if (settings.fields.length > 0) {
+    return (
+      <section className={cardStyle}>
+        <h2 className="text-3xl text-primary">{t.add.title}</h2>
+        <p className="mt-3 text-muted-foreground">{t.setup.startLead}</p>
+        <Link
+          href={`/${locale}/setup`}
+          className={`${buttonStyles.primary} ${buttonStyles.xl} mt-5 w-full sm:w-auto`}
+        >
+          <SettingsIcon />
+          {t.setup.start}
+        </Link>
       </section>
     )
   }

@@ -19,6 +19,21 @@ export const es: Dictionary = {
     copy: 'Copiar',
     copied: 'Copiado'
   },
+  setup: {
+    title: 'Configura {name}',
+    lead: 'Rellena lo que necesita el plugin y añádelo a Comic Universe. Esta página no envía ni guarda nada: tus ajustes van en el enlace que abre la app, que los guarda en este dispositivo y solo los envía a este plugin.',
+    button: 'Añadir a Comic Universe',
+    required: 'Obligatorio',
+    show: 'Mostrar',
+    hide: 'Ocultar',
+    missing: 'Rellena primero los campos obligatorios.',
+    tooLong: 'Estos ajustes son demasiado largos para la app.',
+    replaces: '¿Ya lo añadiste? Esto sustituye los ajustes que tiene en este dispositivo.',
+    otherDevices: 'Los ajustes se quedan en el dispositivo donde los añades. Para usar el plugin en otro dispositivo, abre esta página allí.',
+    start: 'Configurar y añadir',
+    startLead: 'Este plugin necesita algunos ajustes primero, como una clave de API.',
+    back: 'Volver al plugin'
+  },
   builtIn: {
     title: 'Ya viene en la app',
     body: 'Este plugin viene con Comic Universe, así que no hay nada que agregar. Se activa en cuanto inicias sesión, en todos tus dispositivos.',

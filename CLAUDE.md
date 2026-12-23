@@ -23,6 +23,9 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4.
 - `app/lib/site.ts`: the home page's text (description in each language, the
   source site, the repository).
 - `app/lib/source.ts` (sample data: what plugin authors replace) and `app/lib/http.ts`.
+- `app/lib/settings.ts`: what people give the plugin (API keys, logins), empty
+  in the sample. `setup.ts` encodes and reads them, `requestSettings.ts` gives
+  a route its request's settings; `app/[lang]/setup` is the setup page.
 - The home page: `app/[lang]/` (one page per language), `app/components/home`,
   `app/components/sky`, `app/i18n`, `app/globals.css`, `app/fonts.ts`.
   `proxy.ts` sets CORS on `/api` and sends other paths to `/<language>`;
@@ -59,9 +62,17 @@ npx tsc --noEmit
   `site.ts`. The build stops if one is missing.
 * **The home page code is shared.** `app/[lang]`, `app/components/home`,
   `app/components/sky`, `app/i18n`, `app/globals.css`, `app/fonts.ts`,
-  `app/swagger/layout.tsx` and `proxy.ts` are the same in the template and
+  `app/swagger/layout.tsx`, `app/lib/setup.ts`, `app/lib/requestSettings.ts`
+  and `proxy.ts` are the same in the template and
   every plugin: change them in the template first, then copy them over. Their
   look follows the website's (`src/app/globals.css` there).
+* **Settings stay between the person and the plugin.** The setup page puts
+  them in the install link and nowhere else: never send them to this site,
+  store them in the browser, log them or put them in an answer. They arrive in
+  `X-Comic-Universe-Config` (read with `currentSettings()`); answer from the
+  plugin's address itself, since the app won't follow a redirect with them.
+  Without the required ones, answer 401: an app before 3.1, or another device,
+  installs the plugin without settings.
 * **Content policy:** no links to, or mentions of, unauthorized copies. The
   page credits the source and says the plugin isn't affiliated with it.
 * **License: MIT** (`LICENSE`).

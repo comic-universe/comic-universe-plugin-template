@@ -18,6 +18,21 @@ export const en = {
     copy: 'Copy',
     copied: 'Copied'
   },
+  setup: {
+    title: 'Set up {name}',
+    lead: 'Fill in what the plugin needs, then add it to Comic Universe. This page sends and keeps nothing: your settings go in the link that opens the app, which keeps them on this device and sends them only to this plugin.',
+    button: 'Add to Comic Universe',
+    required: 'Required',
+    show: 'Show',
+    hide: 'Hide',
+    missing: 'Fill in the required fields first.',
+    tooLong: 'These settings are too long for the app.',
+    replaces: 'Already added it? This replaces the settings it has on this device.',
+    otherDevices: 'Settings stay on the device you add them on. To use the plugin on another device, open this page there.',
+    start: 'Set up and add',
+    startLead: 'This plugin needs a few settings first, such as an API key.',
+    back: 'Back to the plugin'
+  },
   builtIn: {
     title: 'Already in the app',
     body: 'This plugin comes with Comic Universe, so there’s nothing to add. It’s on as soon as you sign in, on every device.',
