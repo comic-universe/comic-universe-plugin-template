@@ -53,9 +53,10 @@ npx tsc --noEmit
   actions; don't add endpoints the app doesn't use. `getFiles` is only called
   with `features.files` (app 3.1 or later), for sources that give whole files
   (a link or a torrent); the sample leaves it off, so its metadata is unchanged.
-* **Keep the address and the tag.** The app stores a plugin by its address
-  (`plugin:<host>/<path>`) and refuses a tag another plugin already uses;
-  changing either breaks every install.
+* **Never change the tag.** It says what the plugin is. The address can move
+  (`address` and `previousAddresses` in `plugin.ts`, README "Moving to another
+  address"), but the old one has to go on answering: apps before 3.0.1 only know
+  that one.
 * **`/api/metadata` stays the same** unless the plugin really changes. After a
   change, compare it with the live one.
 * **The home page comes in English and in every language the plugin serves**

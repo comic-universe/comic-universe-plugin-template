@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A plugin can move to another address without people losing anything: `address` and
+  `previousAddresses` in `app/lib/plugin.ts`. Needs Comic Universe 3.0.1.
 - Chapters as files: with `features.files`, Comic Universe 3.1 asks `getFiles` where a chapter's
   CBZ, CB7, CBT or PDF is (an https link or a torrent) and reads it while it downloads. Off in the
   sample.

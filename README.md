@@ -89,10 +89,10 @@ serves.
 Comic Universe checks every plugin, so a plugin that breaks these rules won't install or load:
 
 - **A public https address with a domain name.** No IP addresses, local or private hosts, logins
-  in the address, or `?query` / `#fragment`. The plugin is stored by its address
-  (`plugin:<host>/<path>`), so keep it stable.
-- **A unique `tag`.** The app refuses a plugin whose tag another installed plugin already uses,
-  and built-in plugins (AniList) can't be replaced.
+  in the address, or `?query` / `#fragment`.
+- **A unique `tag` that never changes.** It says what the plugin is; the address only says where.
+  If a person already has a plugin with that tag at another address, the app asks whether this is
+  its new address. Built-in plugins (AniList) can't be replaced.
 - **JSON answers** with a JSON `Content-Type`, at most 16 MB. The app gives up after 10 seconds
   to connect and 30 seconds to answer. Request bodies are at most 64 KB.
 - **Plain data.** Answers are cleaned before the app uses them: strings longer than 50,000
@@ -115,6 +115,21 @@ Comic Universe checks every plugin, so a plugin that breaks these rules won't in
   `currentSettings()`; until required ones are set, the template answers 401. On another device,
   or in an app before 3.1, the plugin installs without settings: the app shows "Needs setup" and
   a button to this page.
+
+## Moving to another address
+
+Comic Universe 3.0.1 and later follow a plugin that moves, keeping people's comics, progress,
+downloads and settings. Both addresses have to say so, so nobody can take over a plugin:
+
+1. Deploy the plugin at the new address with the same `tag`, and in `app/lib/plugin.ts` set
+   `address` to the new one and `previousAddresses` to every one it had.
+2. Keep the old address answering with the same metadata. The easiest way is to have it pass
+   requests on to the new one (a rewrite, not a redirect: the app doesn't follow redirects when it
+   sends someone's settings).
+
+Apps from 3.0.1 on ask each plugin when they open, and switch by themselves. Apps before 3.0.1 go on
+using the old address, so keep it as long as you can. If it's already gone, people open the new
+address's page and add it: the app asks them to confirm the new address.
 
 ## Versioning
 
