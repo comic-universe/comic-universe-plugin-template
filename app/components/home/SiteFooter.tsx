@@ -10,7 +10,7 @@ export function SiteFooter({ locale, t }: { locale: Locale; t: Dictionary }) {
     { label: t.footer.website, href: to.website },
     { label: t.footer.plugins, href: to.plugins },
     { label: t.footer.contentPolicy, href: to.contentPolicy },
-    { label: t.footer.source, href: site.repository }
+    ...(site.repository ? [{ label: t.footer.source, href: site.repository }] : [])
   ]
 
   return (
